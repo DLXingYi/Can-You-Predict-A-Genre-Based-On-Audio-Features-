@@ -52,7 +52,7 @@ Energy and acousticness have a clear negative relationship: tracks with high aco
 
 **Share of tracks with missing tempo, by genre and energy level**
 
-<div align='center'>
+<div align="center" markdown="1">
 
 | Genre | Low energy | Mid energy | High energy |
 |---|---|---|---|
@@ -80,16 +80,16 @@ There are 1024 missing tempos.
 
 **Alt Hypothesis**: The distribution of features for missing tempos is different from that of not missing tempos.
 
-<div align='center'>
+<div align="center" markdown="1">
 
 | Column | Binning | TVD | Null center | p-value | Plot |
 |---|---|---|---|---|---|
-| **Energy** | Quantile bins (10) | 0.285 | ~0.04 | <0.001 | <iframe src="assets/energy_null.html" width="400" height="300" frameborder="0"></iframe> |
-| **Acousticness** | Quantile bins (10) | 0.231 | ~0.04 | <0.001 | <iframe src="assets/acousticness_null.html" width="400" height="300" frameborder="0"></iframe> |
-| **Genre** | Used as categories | 0.192 | ~0.02 | <0.001 | <iframe src="assets/genre_null.html" width="400" height="300" frameborder="0"></iframe> |
-| **Release decade** | Binned by decade | 0.076 | ~0.03 | <0.001 | <iframe src="assets/decade_null.html" width="400" height="300" frameborder="0"></iframe> |
-| **Duration_ms** | Quantile bins (10) | 0.068 | ~0.04 | 0.011 | <iframe src="assets/duration_null.html" width="400" height="300" frameborder="0"></iframe> |
-| **Time_signature** | Used as categories | 0.037 | ~0.01 | <0.001 | <iframe src="assets/time_signature_null.html" width="400" height="300" frameborder="0"></iframe> |
+| **Energy** | Quantile bins (10) | 0.285 | ~0.04 | <0.001 | <iframe src="assets/energy_null.html" width="300" height="200" frameborder="0"></iframe> |
+| **Acousticness** | Quantile bins (10) | 0.231 | ~0.04 | <0.001 | <iframe src="assets/acousticness_null.html" width="300" height="200" frameborder="0"></iframe> |
+| **Genre** | Used as categories | 0.192 | ~0.02 | <0.001 | <iframe src="assets/genre_null.html" width="300" height="200" frameborder="0"></iframe> |
+| **Release decade** | Binned by decade | 0.076 | ~0.03 | <0.001 | <iframe src="assets/release_decade_null.html" width="300" height="200" frameborder="0"></iframe> |
+| **Duration_ms** | Quantile bins (10) | 0.068 | ~0.04 | 0.011 | <iframe src="assets/duration_ms_null.html" width="300" height="200" frameborder="0"></iframe> |
+| **Time_signature** | Used as categories | 0.037 | ~0.01 | <0.001 | <iframe src="assets/time_signature_null.html" width="300" height="200" frameborder="0"></iframe> |
 
 </div>
 
@@ -107,7 +107,7 @@ To identify which audio features separate my selected genres best, I have opted 
 
 *All other cells have p < 0.001 (1,000 permutations). Bold marks the largest TVD in each genre row.*
 
-<div align='center'>
+<div align="center">
 
 | Genre (vs. other 4) | Energy | Key | Acousticness | Valence |
 |---|---|---|---|---|
@@ -166,13 +166,13 @@ To observe the differences in adding the engineered features, I made a model wit
 
 I chose a random forest because the baseline's linear decision boundaries couldn't separate genres that overlap on energy and acousticness. I tuned n_estimators, max_depth and min_samples_leaf with 5-fold cross-validation (GridSearchCV, scoring macro F1) over n_estimators ∈ {100, 300}, max_depth ∈ {5, 8, 10, None} and min_samples_leaf ∈ {1, 5, 10, 20}. I tuned depth and leaf size because the forest fits the training data much better than held-out data. The best settings were min_samples_leaf=5, max_depth=None, n_estimators=300.
 
-<div align='center'>
+<div align="center" markdown="1">
 
 | Model | Train accuracy | Test accuracy | Test macro F1 | Confusion matrix (test set) |
 |---|---|---|---|---|
-| **Baseline** (logistic regression, energy and acousticness) | 0.461 | 0.463 | 0.415 | <iframe src="assets/baseline_cm.html" width="450" height="380" frameborder="0"></iframe> |
-| **No engineered features** (energy, acousticness, valence) | 0.747 | 0.605 | 0.595 | <iframe src="assets/finalmodel_cm_noengineered.html" width="450" height="380" frameborder="0"></iframe> |
-| **Final model** (with engineered features) | 0.771 | 0.605 | 0.592 | <iframe src="assets/finalmodel_cm.html" width="450" height="380" frameborder="0"></iframe> |
+| **Baseline** (logistic regression, energy and acousticness) | 0.461 | 0.463 | 0.415 | <iframe src="assets/baseline_cm.html" width="300" height="220" frameborder="0"></iframe> |
+| **No engineered features** (energy, acousticness, valence) | 0.747 | 0.605 | 0.595 | <iframe src="assets/finalmodel_cm_noengineered.html" width="300" height="220" frameborder="0"></iframe> |
+| **Final model** (with engineered features) | 0.771 | 0.605 | 0.592 | <iframe src="assets/finalmodel_cm.html" width="300" height="220" frameborder="0"></iframe> |
 
 </div>
 
@@ -196,7 +196,7 @@ On the same held-out test set used for the baseline, the final model reaches tes
 
 
 <iframe
-  src="accuracy_diff_popularity"
+  src="accuracy_diff_popularity.html"
   width="800"
   height="600"
   frameborder="0"
