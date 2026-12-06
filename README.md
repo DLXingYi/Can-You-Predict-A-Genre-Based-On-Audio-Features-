@@ -35,7 +35,7 @@ After data cleaning, the dataset has 4999 rows and 23 columns. The columns are '
 <iframe
   src="assets/energy_dist.html"
   width="800"
-  height="600"
+  height="420"
   frameborder="0"
 ></iframe>
 
@@ -44,7 +44,7 @@ Energy is left-skewed with few tracks having energy below 0.15 and the most comm
 <iframe
   src="assets/energy_acousticness_scatter.html"
   width="800"
-  height="600"
+  height="420"
   frameborder="0"
 ></iframe>
 
@@ -81,53 +81,34 @@ There are 1024 missing tempos.
   .wide th, .wide td { white-space: nowrap; vertical-align: middle; }
 </style>
 
-<table class="wide" align="center" style="width:100%;">
+<table class="wide" align="center">
   <thead>
-    <tr>
-      <th>Column</th>
-      <th>Binning</th>
-      <th>TVD</th>
-      <th>Null center</th>
-      <th>p-value</th>
-      <th>Plot</th>
-    </tr>
+    <tr><th>Column</th><th>Binning</th><th>TVD</th><th>Null center</th><th>p-value</th><th>Plot</th></tr>
   </thead>
   <tbody>
     <tr>
-      <td><b>Energy</b></td>
-      <td>Quantile bins (10)</td>
-      <td>0.285</td><td>~0.04</td><td>&lt;0.001</td>
-      <td><iframe src="assets/energy_null.html" width="640" height="45=30" frameborder="0"></iframe></td>
+      <td><b>Energy</b></td><td>Quantile bins (10)</td><td>0.285</td><td>~0.04</td><td>&lt;0.001</td>
+      <td><div style="width:416px; height:280px; overflow:hidden;"><iframe src="assets/energy_null.html" width="640" height="430" frameborder="0" style="transform: scale(0.65); transform-origin: 0 0;"></iframe></div></td>
     </tr>
     <tr>
-      <td><b>Acousticness</b></td>
-      <td>Quantile bins (10)</td>
-      <td>0.231</td><td>~0.04</td><td>&lt;0.001</td>
-      <td><iframe src="assets/acousticness_null.html" width="640" height="45=30" frameborder="0"></iframe></td>
+      <td><b>Acousticness</b></td><td>Quantile bins (10)</td><td>0.231</td><td>~0.04</td><td>&lt;0.001</td>
+      <td><div style="width:416px; height:280px; overflow:hidden;"><iframe src="assets/acousticness_null.html" width="640" height="430" frameborder="0" style="transform: scale(0.65); transform-origin: 0 0;"></iframe></div></td>
     </tr>
     <tr>
-      <td><b>Genre</b></td>
-      <td>Used as categories</td>
-      <td>0.192</td><td>~0.02</td><td>&lt;0.001</td>
-      <td><iframe src="assets/genre_null.html" width="640" height="430" frameborder="0"></iframe></td>
+      <td><b>Genre</b></td><td>Used as categories</td><td>0.192</td><td>~0.02</td><td>&lt;0.001</td>
+      <td><div style="width:416px; height:280px; overflow:hidden;"><iframe src="assets/genre_null.html" width="640" height="430" frameborder="0" style="transform: scale(0.65); transform-origin: 0 0;"></iframe></div></td>
     </tr>
     <tr>
-      <td><b>Release decade</b></td>
-      <td>Binned by decade</td>
-      <td>0.076</td><td>~0.03</td><td>&lt;0.001</td>
-      <td><iframe src="assets/release_decade_null.html" width="640" height="430" frameborder="0"></iframe></td>
+      <td><b>Release decade</b></td><td>Binned by decade</td><td>0.076</td><td>~0.03</td><td>&lt;0.001</td>
+      <td><div style="width:416px; height:280px; overflow:hidden;"><iframe src="assets/release_decade_null.html" width="640" height="430" frameborder="0" style="transform: scale(0.65); transform-origin: 0 0;"></iframe></div></td>
     </tr>
     <tr>
-      <td><b>Duration_ms</b></td>
-      <td>Quantile bins (10)</td>
-      <td>0.068</td><td>~0.04</td><td>0.011</td>
-      <td><iframe src="assets/duration_ms_null.html" width="640" height="430" frameborder="0"></iframe></td>
+      <td><b>Duration_ms</b></td><td>Quantile bins (10)</td><td>0.068</td><td>~0.04</td><td>0.011</td>
+      <td><div style="width:416px; height:280px; overflow:hidden;"><iframe src="assets/duration_ms_null.html" width="640" height="430" frameborder="0" style="transform: scale(0.65); transform-origin: 0 0;"></iframe></div></td>
     </tr>
     <tr>
-      <td><b>Time_signature</b></td>
-      <td>Used as categories</td>
-      <td>0.037</td><td>~0.01</td><td>&lt;0.001</td>
-      <td><iframe src="assets/time_signature_null.html" width="640" height="430" frameborder="0"></iframe></td>
+      <td><b>Time_signature</b></td><td>Used as categories</td><td>0.037</td><td>~0.01</td><td>&lt;0.001</td>
+      <td><div style="width:416px; height:280px; overflow:hidden;"><iframe src="assets/time_signature_null.html" width="640" height="430" frameborder="0" style="transform: scale(0.65); transform-origin: 0 0;"></iframe></div></td>
     </tr>
   </tbody>
 </table>
@@ -158,7 +139,7 @@ To identify which audio features separate my selected genres best, I have opted 
 <iframe
   src="assets/kpop_energy_tvd.html"
   width="800"
-  height="600"
+  height="420"
   frameborder="0"
 ></iframe>
 
@@ -185,7 +166,7 @@ test macro F1:  0.4152397655877985
 <iframe
   src="assets/baseline_cm.html"
   width="800"
-  height="600"
+  height="420"
   frameborder="0"
 ></iframe>
 
@@ -201,35 +182,25 @@ To observe the differences in adding the engineered features, I made a model wit
 
 I chose a random forest because the baseline's linear decision boundaries couldn't separate genres that overlap on energy and acousticness. I tuned n_estimators, max_depth and min_samples_leaf with 5-fold cross-validation (GridSearchCV, scoring macro F1) over n_estimators ∈ {100, 300}, max_depth ∈ {5, 8, 10, None} and min_samples_leaf ∈ {1, 5, 10, 20}. I tuned depth and leaf size because the forest fits the training data much better than held-out data. The best settings were min_samples_leaf=5, max_depth=None, n_estimators=300.
 
-<table align="center">
+<table class="wide" align="center">
   <thead>
-    <tr>
-      <th>Model</th>
-      <th>Train accuracy</th>
-      <th>Test accuracy</th>
-      <th>Test macro F1</th>
-      <th>Confusion matrix (test set)</th>
-    </tr>
+    <tr><th>Model</th><th>Train accuracy</th><th>Test accuracy</th><th>Test macro F1</th><th>Confusion matrix (test set)</th></tr>
   </thead>
   <tbody>
     <tr>
-      <td><b>Baseline</b> (logistic regression, energy and acousticness)</td>
-      <td>0.461</td><td>0.463</td><td>0.415</td>
-      <td><iframe src="assets/baseline_cm.html" width="740" height="530" frameborder="0"></iframe></td>
+      <td><b>Baseline</b></td><td>0.461</td><td>0.463</td><td>0.415</td>
+      <td><div style="width:444px; height:318px; overflow:hidden;"><iframe src="assets/baseline_cm.html" width="740" height="530" frameborder="0" style="transform: scale(0.6); transform-origin: 0 0;"></iframe></div></td>
     </tr>
     <tr>
-      <td><b>No engineered features</b> (energy, acousticness, valence)</td>
-      <td>0.747</td><td>0.605</td><td>0.595</td>
-      <td><iframe src="assets/finalmodel_cm_noengineered.html" width="740" height="530" frameborder="0"></iframe></td>
+      <td><b>No engineered features</b></td><td>0.747</td><td>0.605</td><td>0.595</td>
+      <td><div style="width:444px; height:318px; overflow:hidden;"><iframe src="assets/finalmodel_cm_noengineered.html" width="740" height="530" frameborder="0" style="transform: scale(0.6); transform-origin: 0 0;"></iframe></div></td>
     </tr>
     <tr>
-      <td><b>Final model</b> (with engineered features)</td>
-      <td>0.771</td><td>0.605</td><td>0.592</td>
-      <td><iframe src="assets/finalmodel_cm.html" width="740" height="530" frameborder="0"></iframe></td>
+      <td><b>Final model</b></td><td>0.771</td><td>0.605</td><td>0.592</td>
+      <td><div style="width:444px; height:318px; overflow:hidden;"><iframe src="assets/finalmodel_cm.html" width="740" height="530" frameborder="0" style="transform: scale(0.6); transform-origin: 0 0;"></iframe></div></td>
     </tr>
   </tbody>
 </table>
-
 
 On the same held-out test set used for the baseline, the final model reaches test accuracy 0.605 and macro F1 0.592, compared with 0.463 and 0.415 for the baseline. The confusion matrix shows gains for k-pop, mandopop and jazz, while j-pop remains hard to predict (recall about 0.26), consistent with its small differences from other genres in Step 4. The model still fits the training data better than test data (train accuracy 0.771), so some overfitting remains. The gain over the baseline comes mainly from the random forest's ability to model non-linear relationships and from adding valence. A random forest with valence but without the engineered features reached the same test accuracy (0.605) and nearly the same macro F1 (0.595 vs. 0.592), so energy × valence and acousticness − energy added no measurable benefit. This is plausible, because tree-based models can learn such interactions from the raw columns themselves.
 
@@ -253,6 +224,6 @@ On the same held-out test set used for the baseline, the final model reaches tes
 <iframe
   src="assets/accuracy_diff_popularity.html"
   width="800"
-  height="600"
+  height="420"
   frameborder="0"
 ></iframe>
