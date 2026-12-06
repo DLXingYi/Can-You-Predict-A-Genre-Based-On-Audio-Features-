@@ -97,37 +97,37 @@ There are 1024 missing tempos.
       <td><b>Energy</b></td>
       <td>Quantile bins (10)</td>
       <td>0.285</td><td>~0.04</td><td>&lt;0.001</td>
-      <td><iframe src="assets/energy_null.html" width="700" height="450" frameborder="0"></iframe></td>
+      <td><iframe src="assets/energy_null.html" width="640" height="45=30" frameborder="0"></iframe></td>
     </tr>
     <tr>
       <td><b>Acousticness</b></td>
       <td>Quantile bins (10)</td>
       <td>0.231</td><td>~0.04</td><td>&lt;0.001</td>
-      <td><iframe src="assets/acousticness_null.html" width="700" height="450" frameborder="0"></iframe></td>
+      <td><iframe src="assets/acousticness_null.html" width="640" height="45=30" frameborder="0"></iframe></td>
     </tr>
     <tr>
       <td><b>Genre</b></td>
       <td>Used as categories</td>
       <td>0.192</td><td>~0.02</td><td>&lt;0.001</td>
-      <td><iframe src="assets/genre_null.html" width="700" height="450" frameborder="0"></iframe></td>
+      <td><iframe src="assets/genre_null.html" width="640" height="430" frameborder="0"></iframe></td>
     </tr>
     <tr>
       <td><b>Release decade</b></td>
       <td>Binned by decade</td>
       <td>0.076</td><td>~0.03</td><td>&lt;0.001</td>
-      <td><iframe src="assets/release_decade_null.html" width="700" height="450" frameborder="0"></iframe></td>
+      <td><iframe src="assets/release_decade_null.html" width="640" height="430" frameborder="0"></iframe></td>
     </tr>
     <tr>
       <td><b>Duration_ms</b></td>
       <td>Quantile bins (10)</td>
       <td>0.068</td><td>~0.04</td><td>0.011</td>
-      <td><iframe src="assets/duration_ms_null.html" width="700" height="450" frameborder="0"></iframe></td>
+      <td><iframe src="assets/duration_ms_null.html" width="640" height="430" frameborder="0"></iframe></td>
     </tr>
     <tr>
       <td><b>Time_signature</b></td>
       <td>Used as categories</td>
       <td>0.037</td><td>~0.01</td><td>&lt;0.001</td>
-      <td><iframe src="assets/time_signature_null.html" width="700" height="450" frameborder="0"></iframe></td>
+      <td><iframe src="assets/time_signature_null.html" width="640" height="430" frameborder="0"></iframe></td>
     </tr>
   </tbody>
 </table>
@@ -201,11 +201,7 @@ To observe the differences in adding the engineered features, I made a model wit
 
 I chose a random forest because the baseline's linear decision boundaries couldn't separate genres that overlap on energy and acousticness. I tuned n_estimators, max_depth and min_samples_leaf with 5-fold cross-validation (GridSearchCV, scoring macro F1) over n_estimators ∈ {100, 300}, max_depth ∈ {5, 8, 10, None} and min_samples_leaf ∈ {1, 5, 10, 20}. I tuned depth and leaf size because the forest fits the training data much better than held-out data. The best settings were min_samples_leaf=5, max_depth=None, n_estimators=300.
 
-<style>
-  .wide th, .wide td { white-space: nowrap; vertical-align: middle; }
-</style>
-
-<table class="wide" align="center" style="width:100%;">
+<table align="center">
   <thead>
     <tr>
       <th>Model</th>
@@ -219,17 +215,17 @@ I chose a random forest because the baseline's linear decision boundaries couldn
     <tr>
       <td><b>Baseline</b> (logistic regression, energy and acousticness)</td>
       <td>0.461</td><td>0.463</td><td>0.415</td>
-      <td><iframe src="assets/baseline_cm.html" width="600" height="420" frameborder="0"></iframe></td>
+      <td><iframe src="assets/baseline_cm.html" width="740" height="530" frameborder="0"></iframe></td>
     </tr>
     <tr>
       <td><b>No engineered features</b> (energy, acousticness, valence)</td>
       <td>0.747</td><td>0.605</td><td>0.595</td>
-      <td><iframe src="assets/finalmodel_cm_noengineered.html" width="600" height="420" frameborder="0"></iframe></td>
+      <td><iframe src="assets/finalmodel_cm_noengineered.html" width="740" height="530" frameborder="0"></iframe></td>
     </tr>
     <tr>
       <td><b>Final model</b> (with engineered features)</td>
       <td>0.771</td><td>0.605</td><td>0.592</td>
-      <td><iframe src="assets/finalmodel_cm.html" width="600" height="420" frameborder="0"></iframe></td>
+      <td><iframe src="assets/finalmodel_cm.html" width="740" height="530" frameborder="0"></iframe></td>
     </tr>
   </tbody>
 </table>
